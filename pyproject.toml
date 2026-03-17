@@ -1,0 +1,26 @@
+[build-system]
+requires = ["setuptools>=68", "wheel"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "email_client"
+version = "0.1.0"
+description = "Simple SMTP + IMAP email client with CLI and Tkinter GUI."
+readme = "README.md"
+requires-python = ">=3.10"
+dependencies = ["python-dotenv>=1.0.0"]
+
+[project.optional-dependencies]
+notifications = ["plyer>=2.1.0"]
+
+[project.scripts]
+email-client-send = "email_client.sender:main"
+email-client-receive = "email_client.receiver:main"
+email-client-poll = "email_client.poll_receiver:main"
+email-client-gui = "email_client.gui:main"
+
+[tool.setuptools]
+package-dir = {"" = "src"}
+
+[tool.setuptools.packages.find]
+where = ["src"]
